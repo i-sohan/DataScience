@@ -1,0 +1,52 @@
+{
+  "rows": 88588,
+  "users": 1,
+  "features": [
+    "acceleration_x",
+    "acceleration_y",
+    "acceleration_z",
+    "gyro_x",
+    "gyro_y",
+    "gyro_z",
+    "wrist"
+  ],
+  "split": "chronological 80/20",
+  "metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.8587876735523197,
+      "precision_running": 0.8485681928490536,
+      "recall_running": 0.7700778152987814,
+      "f1_running": 0.8074199507389163,
+      "roc_auc": 0.914377770054339
+    },
+    "MLP": {
+      "accuracy": 0.9863980133197878,
+      "precision_running": 0.9675491033304867,
+      "recall_running": 0.9980913228600793,
+      "f1_running": 0.9825829298258293,
+      "roc_auc": 0.9997551542164311
+    }
+  },
+  "confusion_matrices": {
+    "Logistic Regression": [
+      [
+        9971,
+        936
+      ],
+      [
+        1566,
+        5245
+      ]
+    ],
+    "MLP": [
+      [
+        10679,
+        228
+      ],
+      [
+        13,
+        6798
+      ]
+    ]
+  }
+}
