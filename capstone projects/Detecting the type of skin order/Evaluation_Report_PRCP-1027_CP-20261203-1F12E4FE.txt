@@ -1,0 +1,74 @@
+================================================================================
+                       DATA SCIENCE PROJECT EVALUATION REPORT
+================================================================================
+Project Unique ID : CP-20261203-1F12E4FE
+Submission Date   : 2026-12-10 23:55:27
+Evaluation Status : COMPLETED
+Overall Score     : 75.00 / 100
+Final Grade       : B
+================================================================================
+
+[1] CANDIDATE PROJECT CONTEXT / ANALYSIS
+--------------------------------------------------------------------------------
+The project classifies 366 patient records across 6 erythemato-squamous skin diseases using 34 clinical, histopathological, and demographic (Age) features by converting '?' entries in Age to NaN, applying an 80/20 stratified split (292 train / 74 test), and running leak-free Pipelines (median imputation + StandardScaler for linear/distance/kernel models) with 5-fold Stratified CV. Models Used: Seven classifiers were benchmarked—Logistic Regression, K-Nearest Neighbors, RBF SVC, Decision Tree, Random Forest, Extra Trees, and Gradient Boosting—followed by 5-fold GridSearchCV hyperparameter tuning (f1_macro) on Random Forest and SVC. Conclusions: Extra Trees and SVC (baseline and tuned) tied for best generalization at 97.30% test accuracy and 0.9697 macro F1, while tuned Random Forest achieved 94.59% test accuracy (0.9394 macro F1) with all 4 test errors occurring between Seborrheic Dermatitis and Pityriasis Rosea and histopathological features (led by fibrosis_of_the_papillary_dermis at 0.0988 Gini importance) driving predictions.
+
+[2] AUTOMATED VERIFICATION SUMMARY
+--------------------------------------------------------------------------------
+Project archive extracted and verified successfully against project deliverables requirements.
+
+[3] DETAILED EVALUATION & ASSESSMENT BREAKDOWN
+================================================================================
+
+--- 1. EDA ---
+
+[Present Implementation]
+The submission includes a meaningful EDA workflow covering dataset shape, data types, duplicate rows, anomalous age values, feature ranges, missing Age values, and class distribution. The class-count bar chart is appropriate for the categorical target, while the age histogram, KDE plot, and disease-wise boxplots are suitable for numerical age analysis. The clinical and histopathological heatmaps provide useful comparisons of average symptom severity across diseases. The correlation heatmap and displayed correlation table add an additional numerical relationship analysis. Disease imbalance and the presence of non-numeric Age values are identified clearly through the audit outputs.
+
+[Scope for Improvement]
+The EDA contains limited written interpretation of the charts. Each visualization should be followed by explicit observations describing important patterns, differences between diseases, possible outliers, and implications for modeling. The request to visualize dataset columns is only partially addressed because individual distributions or summary visualizations for all features are not shown. Additional bar plots or frequency heatmaps could be used for the ordinal symptom variables. The use of Pearson correlation with the multiclass encoded target should be explained carefully, since class numbers are labels rather than a continuous measurement. Outlier analysis for Age and unusual symptom values could also be more explicit.
+
+--------------------------------------------------------------------------------
+
+--- 2. PREPROCESSING ---
+
+[Present Implementation]
+The preprocessing is logically connected to the data audit. The '?' values in Age are converted to missing values, Age is cast to a numeric type, and median imputation is applied inside pipelines. Scaling is correctly included for Logistic Regression, KNN, and SVM, while tree-based models appropriately omit scaling. Stratified splitting preserves class proportions, and imputation is performed inside the pipelines and cross-validation process, reducing leakage risk. The target is converted consistently to zero-based labels for modeling, while disease names are retained for interpretation. Since the remaining symptom features are already numeric, additional encoding is not required.
+
+[Scope for Improvement]
+The justification for median imputation should be stated explicitly, including why missing Age values are not removed or imputed by disease-specific statistics. The submission should verify and report the final feature dtypes and missing-value counts for every input feature, not only Age. It would also be useful to explain why the symptom variables are treated as numeric ordinal scores and whether scaling them is appropriate for each model. Feature selection based on target correlation should not be used for training unless performed within cross-validation, although the current models do not appear to use that selected subset. The workflow should mention that no duplicate rows or out-of-range symptom values required removal if that is confirmed by the audit.
+
+--------------------------------------------------------------------------------
+
+--- 3. MODEL BUILDING ---
+
+[Present Implementation]
+Multiple suitable classification models are implemented, including linear, distance-based, kernel, tree, ensemble, and boosting methods. The use of a stratified 5-fold cross-validation benchmark is appropriate for the six-class problem and the relatively small dataset. Macro F1 is a suitable primary metric because it gives equal importance to all disease classes, while accuracy and weighted F1 provide useful complementary measures. The pipelines are leak-resistant, and the comparison includes both cross-validation and hold-out test results. Basic hyperparameter tuning is demonstrated for Random Forest and SVC using GridSearchCV with macro F1 scoring. The classification report, confusion matrix, misclassified cases, prediction confidence, and feature importance analysis provide useful final-model diagnostics.
+
+[Scope for Improvement]
+The tuned models should be compared directly with all benchmark models in one consolidated table, rather than being presented separately. The final model should be selected using a clearly stated rule based on cross-validation performance, with the hold-out test set reserved for final confirmation. The submission should report confidence intervals or variation across folds and discuss the limitations of relying on a single 20% test split. Per-class precision, recall, and F1 should be explicitly interpreted, especially for minority diseases. Additional tuning for Logistic Regression, KNN, or Gradient Boosting could make the comparison more balanced. Gini feature importance can be biased toward certain feature types, so permutation importance or SHAP-style explanations would provide a stronger validation of feature relevance. The possibility of overfitting during repeated model experimentation should also be acknowledged.
+
+--------------------------------------------------------------------------------
+
+--- 4. CONCLUSION ---
+
+[Present Implementation]
+The final evaluation includes useful evidence for assessing the tuned Random Forest, including a classification report, confusion matrix, misclassified samples, confidence values, and feature importance. Disease names are used consistently in the final diagnostic outputs, making the results more interpretable.
+
+[Scope for Improvement]
+A dedicated conclusion section is missing. The notebook does not clearly summarize the overall benchmark, identify the best-performing model using explicit comparative evidence, or explain whether tuning improved performance. It should state the selected model, report its key cross-validation and test metrics, compare it with the strongest alternatives, and explain why macro F1 is the preferred selection criterion. Limitations such as the small dataset, class imbalance, single hold-out split, possible clinical feature dependence, and lack of external validation should be discussed. Specific next steps, such as repeated cross-validation, broader tuning, calibration, feature-selection validation, and testing on an independent dataset, would improve the conclusion.
+
+--------------------------------------------------------------------------------
+
+--- 5. OVERALL FEEDBACK ---
+
+[Present Implementation]
+The submission is technically strong and well structured, with a clear progression from data auditing and EDA to leak-aware preprocessing, multi-model benchmarking, tuning, and detailed final diagnostics. The model choices and evaluation metrics are generally appropriate for a multiclass medical classification dataset. The use of stratification, pipelines, macro F1, confusion matrices, and disease-specific reporting demonstrates sound introductory machine learning practice.
+
+[Scope for Improvement]
+The main weaknesses are the lack of narrative interpretation accompanying the EDA visualizations and the absence of a formal conclusion that synthesizes the model results. The relationship between benchmark results and tuned-model results should be made explicit, and the final model-selection decision should be justified with consistent evidence. More discussion of uncertainty, limitations, class-level performance, and the clinical implications of errors would make the project more complete and analytically mature.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+            Generated automatically by DataMites LMS Evaluation System
+================================================================================
